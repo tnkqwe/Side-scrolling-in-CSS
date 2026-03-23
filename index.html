@@ -1,0 +1,414 @@
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <style>
+        :root {
+            font-size: 10px;
+        }
+
+        @media (min-width: 1920px) {
+            :root {
+                font-size: 0.5209vw;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            --clr1: #EEE;
+            --clr2: #999;
+            --clr3: #000;
+        }
+
+        img {
+            display: block;
+        }
+
+        html {
+            overflow: hidden;
+        }
+
+        body {
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100vh;
+            perspective: 100rem;
+        }
+
+        main {
+            transform-style: preserve-3d;
+        }
+
+        section {
+            width: 100%;
+        }
+
+        section .shell {
+            max-width: 192rem;
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 7rem;
+            z-index: 1000;
+            background: var(--clr1);
+            /* opacity: 0.5; */
+        }
+
+        footer {
+            height: 10rem;
+            background: var(--clr2);
+        }
+
+        .empty {
+            height: 50vh;
+        }
+
+        .side_scrolling {
+            --ih: 60rem;
+            --iw: min(30rem, calc(100vw - 3rem));
+            --gap: 5rem;
+            --mw: 192rem;
+            --an: 30deg;
+            --cw: calc(var(--ic) * var(--iw) + (var(--ic) - 1) * var(--gap));
+            --max: max(0rem, calc(var(--cw) - min(var(--mw), 100vw)));
+            --ch: calc(var(--max) / tan(var(--an)) + 3rem);
+
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .side_scrolling__track,
+        .side_scrolling__background {
+            grid-row: 1 / span 1;
+            grid-column: 1 / span 1;
+        }
+
+        .side_scrolling__track {
+            --off: 0;
+            max-width: var(--mw);
+            height: var(--ch);
+            margin: 50vh auto;
+            transform: translate(0, var(--off)) skew(var(--an));
+            z-index: 10;
+        }
+
+        .side_scrolling__track--lr {
+            --off: -16rem;
+            --an: 30deg;
+            --ih: 30rem;
+        }
+
+        .side_scrolling__track--rl {
+            --off: 16rem;
+            --an: -30deg;
+            --ih: 30rem;
+        }
+
+        .side_scrolling__axis {
+            position: sticky;
+            top: 50vh;
+            height: 0;
+        }
+
+        .side_scrolling__content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) skew(calc(-1 * var(--an)));
+            display: flex;
+            gap: var(--gap);
+        }
+
+        .side_scrolling__item {
+            max-width: var(--iw);
+            width: 100vw;
+            height: var(--ih);
+            border: solid 1rem var(--clr3);
+            background: var(--clr2);
+        }
+
+        .side_scrolling__background {
+            width: 100%;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+
+        .side_scrolling__background img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .enlarge {
+            --angle: 10deg;
+
+            transform-style: preserve-3d;
+            height: 200vh;
+            width: 100%;
+            position: relative;
+        }
+
+        .enlarge__image {
+            transform-style: preserve-3d;
+            position: sticky;
+            top: 0;
+            /* transform: translate3D(0, 0, -20rem) scale(1.2); */
+            width: 100%;
+            height: 100vh;
+        }
+
+        .enlarge__image img {
+            transform-style: preserve-3d;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .enlarge__track {
+            transform-style: preserve-3d;
+            position: absolute;
+            bottom: 25%;
+            left: 0;
+            /* will be changed */
+            height: calc(50% + 0rem);
+            transform-origin: top;
+            transform: translate3D(0, 0, 0.1rem) rotate3d(1, 0, 0, var(--angle));
+            width: 100%;
+        }
+
+        .enlarge__axis {
+            transform-style: preserve-3d;
+            height: 0;
+            width: 100%;
+            position: sticky;
+            top: 50vh;
+        }
+
+        .enlarge__cover {
+            transform-style: preserve-3d;
+            box-sizing: content-box;
+            width: 80vw;
+            height: 80vh;
+            border-top: solid 20vh gray;
+            border-bottom: solid 20vh gray;
+            border-left: solid 20vw gray;
+            border-right: solid 20vw gray;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate3D(1, 0, 0, calc(-1 * var(--angle)));
+        }
+
+        .parallax .shell {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .parallax__content p {
+            font-size: 1.8rem;
+        }
+
+        .parallax__content h2 {
+            font-size: 3.5rem;
+        }
+
+        .parallax__image {
+            --img-w: 45vw;
+            --img-h: 70rem;
+
+            position: relative;
+            width: var(--img-w);
+            height: var(--img-h);
+            justify-self: center;
+            grid-column: 2 / span 1;
+            grid-row: 1 / span 1;
+        }
+
+        .parallax__cover {
+            grid-column: 2 / span 1;
+            grid-row: 1 / span 1;
+            width: 100%;
+            height: 100%;
+            border-left: solid 8rem lightgray;
+            border-right: solid 8rem lightgray;
+            border-top: solid 6rem lightgray;
+            border-bottom: solid 6rem lightgray;
+            z-index: 10;
+        }
+
+        .parallax__image .track {
+            width: 100%;
+            height: calc(200vh + var(--img-h));
+            position: absolute;
+            left: 0;
+            top: calc(-100vh - var(--img-h) / 2 + 50%);
+            transform: scale(0.2);
+        }
+
+        .parallax__image .axis {
+            height: 0;
+            position: sticky;
+            top: 100vh;
+            width: 100%;
+        }
+
+        .parallax__image figure {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            width: var(--img-w);
+            height: var(--img-h);
+            transform: translate(-50%, -50%) scale(5);
+            overflow: hidden;
+        }
+
+        .parallax__image figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+    <body>
+            <header>
+
+            </header>
+            <main>
+                <section class="empty"></section>
+
+                <section class="enlarge">
+                    <figure class="enlarge__image">
+                        <img src="https://i.imgur.com/wOSxlOd.jpeg" alt="">
+                    </figure>
+                    <div class="enlarge__track">
+                        <div class="enlarge__axis">
+                            <div class="enlarge__cover"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="empty"></section>
+
+                <section class="side_scrolling" style="--ic: 12;">
+                    <div class="side_scrolling__track">
+                        <div class="side_scrolling__axis">
+                            <div class="side_scrolling__content">
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side_scrolling__background">
+                        <img src="https://i.imgur.com/rdAmFpZ.jpeg" alt="">
+                    </div>
+                </section>
+    
+                <section class="empty"></section>
+
+                <section class="parallax">
+                    <div class="shell">
+                        <div class="parallax__content">
+                            <h2>
+                                Lorem ipsum odor amet
+                            </h2>
+
+                            <p>
+                                Lorem ipsum odor amet, consectetuer adipiscing elit. Ligula class fusce augue dui, nisi maecenas diam. Quam lacinia taciti sem quisque faucibus ut duis. Senectus taciti nibh conubia vel montes. Ullamcorper elementum primis sem viverra pulvinar natoque rutrum habitasse platea. Commodo lacinia ut, euismod cras maecenas vitae. Facilisi tristique dignissim porttitor, imperdiet at donec. Morbi magnis facilisi dictum, potenti etiam tortor. Feugiat pretium dapibus convallis vulputate et gravida sit per.
+                                <br>
+                                Senectus duis facilisis diam nam arcu. Dolor libero urna porta blandit feugiat sem potenti. Ultricies litora massa ultricies nullam lobortis mattis urna class. Morbi potenti conubia posuere porttitor ridiculus gravida. Platea ac nullam lectus; massa quisque pharetra senectus. Risus litora inceptos vulputate pharetra nisl. Cras morbi aliquet rhoncus, dictum netus libero suscipit. Orci ex euismod fermentum, sem senectus dui mattis. Quam aliquet porta amet nam imperdiet.
+                                <br>
+                                Ex egestas vestibulum sapien quis fermentum pharetra lobortis. Phasellus per facilisis suspendisse mauris finibus nullam platea ad. Class euismod duis elementum sollicitudin donec. Curae interdum et cursus lobortis lacus ex. Neque placerat mollis per amet felis. Habitant lacinia eros penatibus pellentesque condimentum risus tempor per. Curabitur faucibus pretium habitant per vehicula viverra tristique taciti conubia. Scelerisque neque curae eget auctor suscipit inceptos in curabitur risus.
+                                <br>
+                                Maximus proin iaculis integer habitant aenean. Eros dapibus netus nibh adipiscing inceptos turpis. Vitae et ullamcorper fusce orci felis non ridiculus risus. Lobortis fusce viverra volutpat mollis erat. Parturient montes sem ut auctor per lacinia. Inceptos praesent posuere natoque duis lobortis curae, adipiscing ante. Dui commodo sed et orci eleifend elit dictumst enim.
+                                <br>
+                                Aliquet vivamus euismod adipiscing nam accumsan eros imperdiet nam sit. Viverra risus curabitur lectus hendrerit rhoncus. Congue taciti turpis morbi pharetra tempus gravida ligula ullamcorper. Diam sed morbi maximus lacus quisque malesuada. Dictum proin phasellus ornare sed felis nunc. Facilisi ullamcorper porttitor maecenas in nostra. Netus habitant ex platea mollis augue.
+                            </p>
+                        </div>
+
+                        <div class="parallax__cover">
+                        </div>
+
+                        <div class="parallax__image">
+                            <div class="track">
+                                <div class="axis">
+                                    <figure>
+                                        <img src="https://i.imgur.com/kWrTcsy.jpeg" alt="">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="empty"></section>
+    
+                <section class="side_scrolling" style="--ic: 12;">
+                    <div class="side_scrolling__track side_scrolling__track--lr">
+                        <div class="side_scrolling__axis">
+                            <div class="side_scrolling__content">
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side_scrolling__track side_scrolling__track--rl">
+                        <div class="side_scrolling__axis">
+                            <div class="side_scrolling__content">
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                                <div class="side_scrolling__item"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="side_scrolling__background">
+                        <img src="https://i.imgur.com/WyYSlM5.jpeg" alt="">
+                    </div>
+                </section>
+    
+                <section class="empty"></section>
+            </main>
+            <footer></footer>
+    </body>
+</html>
